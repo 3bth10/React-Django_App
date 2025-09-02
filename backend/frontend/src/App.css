@@ -158,6 +158,18 @@ border-radius: 10px;
     transition: box-shadow 0.4s, background 0.3s, transform 0.3s;
 }
 
+.create-task button{
+    width: 70px;
+    padding: 10px ;
+    background: #000;
+  color: #f4be76;
+  border-radius: 5px;
+}
+.create-task button:hover {
+    background: #f4be76;
+    color: #000;
+}
+
 .create-task:hover {
     box-shadow: 0 6px 24px rgba(244, 190, 118, 0.25), 0 2px 12px rgba(0,0,0,0.18);
     background: #8a6532;
