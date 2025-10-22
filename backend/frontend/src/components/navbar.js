@@ -7,6 +7,7 @@ function Navbar() {
       <span>Task Manager</span>
       <Link to="/">Home</Link>
       <Link to="/createTask">Create Task</Link>
+      <Link to="/logout">logout</Link>
     </div>
   )
 }

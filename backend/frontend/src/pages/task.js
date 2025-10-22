@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {  useNavigate, useParams } from 'react-router-dom';
 
-const Task = ({ refresh }) => {
+const Task = ({ refresh , token }) => {
     const { id } = useParams();
     const [task , setTask ] = useState({})
 
@@ -15,20 +15,22 @@ const Task = ({ refresh }) => {
 
   useEffect ( ( ) => {
       getTask()
-  },[id])
+  },[getTask])
+  
 const updateTask = async (e) =>{
   e.preventDefault();
   let res = await fetch(`http://127.0.0.1:8000/api/update/${id}/`, {
     method: 'PUT',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     },
     body: JSON.stringify({task:e.target[0].value})
   });
   let data = await res.json();
   if(res.ok){
       goTo('/' )
-      refresh()
+      
   }
 }
   return (

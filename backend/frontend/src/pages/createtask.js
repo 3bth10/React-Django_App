@@ -8,27 +8,28 @@ const goTo = useNavigate();
 
 const [task, setTask] = useState("");
 useEffect(() => {
-    console.log(task)
 }, [task])
 
 const handleSubmit = async (e) => {
     
     e.preventDefault();
+    const token = localStorage.getItem('accessToken')
    const response = await fetch('http://127.0.0.1:8000/api/createtask/',{
     method : 'POST',
     headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        "Authorization": `Bearer ${token}`
     },
     body: JSON.stringify({"task": task})
    })
    const data = await response.json(); 
   setTask("");
   goTo('/');
-  refresh();
+  
 }
 
   return (
-    <div className="create-task">
+    <div className="create-task mb-5 ">
       <h2>Create Task</h2>
       <form onSubmit={handleSubmit}>
         <input type="text" placeholder="Task title" value={task} onChange={(e) => setTask(e.target.value )} />

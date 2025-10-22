@@ -51,7 +51,30 @@ body {
     max-width: 900px;
     box-sizing: border-box;
 }
-
+.login-form input[type='text']::placeholder ,.login-form input[type='password']::placeholder,
+.login-form input[type='email']::placeholder{
+    color: #ffffff55;
+}
+.login-form input[type='text'] ,.login-form input[type='password'],
+ .login-form input[type='email']
+{
+    border: none;
+    border-bottom:2px solid #f4be76;
+    color: #fff;
+    
+}
+.login-form input[type='text']:focus ,.login-form input[type='password']:focus , 
+.login-form input[type='email']:focus {
+    box-shadow: none;
+    
+}
+.color-page{
+    color: #f4be76;;
+}
+.login-form button[type='submit']{
+    background: #f4be76;
+    border-radius: 30px;
+}
 .tasks {
     color: #fff;
     background: rgba(126, 91, 45, 0.95);
@@ -195,18 +218,7 @@ border-radius: 10px;
 }
 
 .footer {
-    background: linear-gradient(90deg, #7e5b2d 0%, #8a6532 100%);
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    text-align: center;
-    padding: 14px 0;
-    box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
-    border-top: 1px solid #f4be76;
-    z-index: 1001;
-    font-size: 1.08rem;
-    transition: background 0.4s;
+
 }
 
 .footer p {

@@ -16,9 +16,9 @@ const TaskList = ({ tasks , refresh}) => {
     };
 
   return (
-    <>  
+    < >  
     <CreateTask refresh={refresh} />
-     <div className='tasks'>
+     <div className='tasks w-100 m-auto pt-5 pb-5 ' >
       <h2>📃 Tasks List</h2>
       <ul>
         {tasks.map((task) => (
